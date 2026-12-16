@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.rojumegames.jumpfaster",
+      "sha256_cert_fingerprints": [
+        "DB:60:D6:29:22:6A:3E:4E:45:5E:A3:57:99:27:19:1C:92:17:38:B0:1B:43:81:8B:65:0B:AF:B9:E9:91:8E:D0",
+        "12:72:42:F2:76:2F:36:8F:F2:17:2D:A2:8E:ED:F4:F4:A3:75:20:3D:79:A9:52:AF:C7:DE:63:C9:DD:8F:4E:5A",
+        "3E:9B:2A:1E:5F:26:B2:60:3A:78:66:C0:41:E9:DD:16:2D:E1:0C:B5:0C:0A:1E:68:7B:A0:6B:2C:5B:71:86:F1"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.rojumegames.jumpfaster.dev",
+      "sha256_cert_fingerprints": ["63:0F:F0:B7:25:B8:07:2D:B8:7D:60:16:04:0A:AD:5F:A6:30:DA:10:6C:FB:74:CC:91:A5:0E:AE:7A:C6:0E:84"]
+    }
+  }
+]
