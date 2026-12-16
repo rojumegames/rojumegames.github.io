@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jump Faster</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rojume Games">
+<meta property="og:title" content="Jump Faster">
+<meta property="og:description" content="¡Te juego una carrera! · Te desafio para uma corrida! · I challenge you to a race!">
+<meta property="og:image" content="https://rojumegames.github.io/sala/carrera.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0618;--panel:#140b2b;--text:#e9e6f5;--muted:#a59fc0;--cyan:#22e4ff;--pink:#ff3fa4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:28px 18px 48px;text-align:center}
+.juego{color:var(--muted);font-size:.9rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 6px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px;color:var(--cyan);text-shadow:0 0 14px rgba(34,228,255,.45)}
+p{margin:0 0 14px}
+.muted{color:var(--muted);font-size:.92rem}
+.codigo{background:var(--panel);border:1px solid #2a1d52;border-radius:14px;padding:14px 12px;margin:20px 0}
+.codigo span{display:block;color:var(--muted);font-size:.8rem;letter-spacing:.14em}
+.codigo strong{display:block;font:700 2.4rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#fff}
+.boton{display:block;width:100%;padding:16px 12px;margin:0 0 12px;border-radius:12px;border:0;font:700 1.05rem/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer}
+.principal{background:var(--cyan);color:#06121a}
+.segundo{background:transparent;color:var(--text);border:1px solid #3a2a6e}
+.chico{display:inline-block;width:auto;padding:8px 14px;margin:6px 0 0;font-size:.9rem}
+.oculto{display:none}
+.prueba{color:var(--pink);font-size:.85rem}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid #2a1d52;color:var(--muted);font-size:.85rem}
+footer a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<main>
+<p class="juego">Jump Faster</p>
+<h1 id="titulo">¡Te juego una carrera!</h1>
+<p id="sub">Te invitaron a una sala de Jump Faster.</p>
+<div class="codigo" id="caja">
+<span id="etiqueta">CÓDIGO DE LA SALA</span>
+<strong id="codigo">······</strong>
+<button class="boton segundo chico" id="copiar" type="button">Copiar código</button>
+</div>
+<a class="boton principal" id="abrir" href="#">Abrir en Jump Faster</a>
+<a class="boton segundo" id="play" href="https://play.google.com/store/apps/details?id=com.rojumegames.jumpfaster">Descargar en Google Play</a>
+<p class="muted" id="ayuda">Si el juego no se abre, ábrelo, entra al modo multijugador y escribe el código.</p>
+<p class="muted oculto" id="android">Jump Faster es un juego para Android: abre este enlace en tu celular.</p>
+<p class="prueba oculto" id="dev">Versión de prueba</p>
+<footer>Rojume Games · <a id="privacidad" href="/privacidad.html">Política de privacidad</a></footer>
+</main>
+<script>
+(function () {
+  var T = {
+    es: { titulo: "¡Te juego una carrera!", sub: "Te invitaron a una sala de Jump Faster.", etiqueta: "CÓDIGO DE LA SALA",
+          copiar: "Copiar código", copiado: "Copiado", abrir: "Abrir en Jump Faster", play: "Descargar en Google Play",
+          ayuda: "Si el juego no se abre, ábrelo, entra al modo multijugador y escribe el código.",
+          android: "Jump Faster es un juego para Android: abre este enlace en tu celular.",
+          mal: "Este enlace no trae el código de la sala. Pídele a tu amigo que lo comparta de nuevo.", dev: "Versión de prueba",
+          privacidad: "Política de privacidad", privacidadUrl: "/privacidad.html" },
+    pt: { titulo: "Te desafio para uma corrida!", sub: "Você foi convidado para uma sala do Jump Faster.", etiqueta: "CÓDIGO DA SALA",
+          copiar: "Copiar código", copiado: "Copiado", abrir: "Abrir no Jump Faster", play: "Baixar no Google Play",
+          ayuda: "Se o jogo não abrir, abra-o, entre no modo multijogador e digite o código.",
+          android: "Jump Faster é um jogo para Android: abra este link no seu celular.",
+          mal: "Este link não traz o código da sala. Peça ao seu amigo para compartilhá-lo de novo.", dev: "Versão de teste",
+          privacidad: "Política de privacidade", privacidadUrl: "/privacidad.html" },
+    en: { titulo: "I challenge you to a race!", sub: "You've been invited to a Jump Faster room.", etiqueta: "ROOM CODE",
+          copiar: "Copy code", copiado: "Copied", abrir: "Open in Jump Faster", play: "Get it on Google Play",
+          ayuda: "If the game doesn't open, open it, go to multiplayer and type the code.",
+          android: "Jump Faster is an Android game: open this link on your phone.",
+          mal: "This link doesn't carry the room's code. Ask your friend to share it again.", dev: "Test version",
+          privacidad: "Privacy policy", privacidadUrl: "/privacidad.html#en" }
+  };
+  var idiomas = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "es"]);
+  var l = "en";
+  for (var i = 0; i < idiomas.length; i++) {
+    var x = String(idiomas[i]).toLowerCase().slice(0, 2);
+    if (T[x]) { l = x; break; }
+  }
+  var t = T[l];
+  document.documentElement.lang = l;
+  function pon(id, texto) { document.getElementById(id).textContent = texto; }
+  ["titulo", "sub", "etiqueta", "copiar", "abrir", "play", "ayuda", "android", "dev", "privacidad"].forEach(function (k) { pon(k, t[k]); });
+  document.getElementById("privacidad").href = t.privacidadUrl;
+
+  var q = new URLSearchParams(location.search);
+  var c = (q.get("c") || "").toUpperCase();
+  var ok = /^[A-Z0-9]{4,12}$/.test(c);
+  var dev = q.get("p") === "dev";
+  var esAndroid = /Android/i.test(navigator.userAgent);
+
+  // Google Play keeps «sala=CODE» for the game's first opening (Play Install Referrer), which then goes into the room.
+  var play = "https://play.google.com/store/apps/details?id=com.rojumegames.jumpfaster"
+    + (ok ? "&referrer=" + encodeURIComponent("sala=" + c) : "");
+  document.getElementById("play").href = play;
+  if (dev) document.getElementById("dev").classList.remove("oculto");
+
+  if (!ok) {
+    document.getElementById("caja").classList.add("oculto");
+    document.getElementById("abrir").classList.add("oculto");
+    pon("ayuda", t.mal);
+    return;
+  }
+  pon("codigo", c);
+
+  // Opens the game with this same link (Chrome's intent: link); without the game, the browser goes to Google Play.
+  var paquete = "com.rojumegames.jumpfaster" + (dev ? ".dev" : "");
+  document.getElementById("abrir").href = "intent://rojumegames.github.io/sala/?c=" + c
+    + "#Intent;scheme=https;package=" + paquete + ";S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+  if (!esAndroid) {
+    document.getElementById("abrir").classList.add("oculto");
+    document.getElementById("android").classList.remove("oculto");
+  }
+
+  var copiar = document.getElementById("copiar");
+  if (!navigator.clipboard) { copiar.classList.add("oculto"); return; }
+  copiar.addEventListener("click", function () {
+    navigator.clipboard.writeText(c).then(function () { pon("copiar", t.copiado); }, function () {});
+  });
+})();
+</script>
+</body>
+</html>
